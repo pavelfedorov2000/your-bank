@@ -33,9 +33,7 @@ export const useAuthForm = ({ fieldNames, mode }: { fieldNames: readonly TAuthFi
 
     const user = getAuthFormValues(event.currentTarget);
     const errors = getAuthFormErrors(user, fieldNames, mode);
-    console.log("errors", errors);
     const firstInvalidFieldName = fieldNames.find((name) => errors[name]);
-    console.log("firstInvalidFieldName", firstInvalidFieldName);
     setFieldErrors(errors);
 
     if (firstInvalidFieldName) {
