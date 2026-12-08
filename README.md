@@ -95,7 +95,7 @@ shared   — блоки нескольких страниц: faq, testimonials
 pages    — home / careers / about / security / login / signUp / notFound / guide
 ```
 
-- Схема GraphQL описана явно в `gatsby-node.ts` (`createSchemaCustomization`) — у переиспользуемых блоков стабильные типы.
+- Схема GraphQL описана явно в `src/data/schema.ts`, рядом с `content.json` (подключается в `gatsby-node.ts` → `createSchemaCustomization`) — у переиспользуемых блоков стабильные типы.
   **Меняете структуру JSON — обновите схему.**
 - Фрагмент лежит рядом с компонентом (`FaqSection.graphql.ts` → `...FaqSection`), страница собирает из них page query,
   компонент получает `data`, тип пропа (`Queries.FaqSectionFragment`) генерирует `graphqlTypegen`.

@@ -32,3 +32,11 @@ export type TAuthFieldProps = {
 export type TAuthFormProps = Required<Pick<FormHTMLAttributes<HTMLFormElement>, "noValidate" | "onSubmit" | "onInput">>;
 
 export type TAuthResult = { ok: true; user: TAuthUser } | { ok: false; error: string };
+
+export type TGetAuthFieldParams = {
+  formId: string;
+  name: TAuthFieldName;
+  message: TNullable<string>;
+  formError: TNullable<TAuthError>;
+  onInput: () => void;
+};

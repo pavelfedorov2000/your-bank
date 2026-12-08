@@ -1,7 +1,7 @@
 /**
  * Fake auth without a backend: users and the session live in localStorage.
  * Demo only — passwords are stored as plain text, never do this with real data.
- * Imported by gatsby-node.ts (AUTH_FIELDS → GraphQL enum): no path aliases here, they don't work there.
+ * Imported by the content schema for gatsby-node.ts (AUTH_FIELDS → GraphQL enum, src/data/schema.ts): no path aliases here.
  */
 
 /** Namespace of the site's keys in localStorage and of its window events: other scripts on the domain don't clash with them. */

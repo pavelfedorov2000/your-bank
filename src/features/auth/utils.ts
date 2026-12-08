@@ -1,5 +1,5 @@
 import { AUTH_FIELDS, AUTH_MESSAGES, AUTH_MODES, AUTH_PASSWORD_MIN_LENGTH } from "./constants";
-import type { TAuthError, TAuthFieldName, TAuthFieldProps, TAuthFormErrors, TAuthMode, TAuthUser } from "./types";
+import type { TAuthFieldName, TAuthFieldProps, TAuthFormErrors, TAuthMode, TAuthUser, TGetAuthFieldParams } from "./types";
 
 import { getAriaIdList } from "@box/utils";
 import { REG_EXP_PATTERNS } from "@box/constants";
@@ -86,14 +86,6 @@ export const getAuthFieldErrorId = (formId: string, name: TAuthFieldName) => `${
 
 /** Id of the form error (wrong credentials, user exists…): `${formId}-error`. */
 export const getAuthFormErrorId = (formId: string) => `${formId}-error`;
-
-type TGetAuthFieldParams = {
-  formId: string;
-  name: TAuthFieldName;
-  message: TNullable<string>;
-  formError: TNullable<TAuthError>;
-  onInput: () => void;
-};
 
 /**
  * Props of one auth form field: input id, invalid state, link to its error and to the form error (aria-describedby),
