@@ -1,10 +1,9 @@
-export { cn, getClassNameByMods } from "./classnames";
-export { getIconName } from "./icon";
-export { getIsLightColor } from "./color";
-export { getContactHref, getEmailHref, getPhoneHref } from "./contacts";
-export { getIsExternalLink, getIsInternalLink } from "./link";
-export { getAriaIdList } from "./aria";
-export { focusById, focusFirstInside } from "./focus";
+/**
+ * Public API: import { cn, getIconName } from "@box/utils";
+ * Shared utils (@pavelfedorov/react-shared) + the project's own ones.
+ */
+export * from "@pavelfedorov/react-shared/utils";
+
+export { getContactHref } from "./contacts";
 export { getGoogleFontsUrl } from "./fonts";
-export { getMediaQuery } from "./media";
-export { getIsReducedMotion, getScrollBehavior } from "./motion";
+export { getIconName } from "./icon";

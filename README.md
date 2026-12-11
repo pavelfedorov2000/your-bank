@@ -58,12 +58,11 @@ src/
     layout/                — каркас: Layout, Header, Footer, Container, Section
     sections/              — секции страниц, плоско (не привязаны к странице); части секции — внутри её папки
   features/auth/           — фейковая авторизация (localStorage): хранилище, хуки, утилиты, публичный API в index.ts
-  box/
-    constants/             — COMPONENT_MODS, GENERAL_MODS, ICON_NAMES, ARIA_LABELS, REG_EXP_PATTERNS…
-    hooks/                 — useCollapsibleList, useScrollActiveIntoView, useBooleanState…
-    utils/                 — cn, getClassNameByMods, getContactHref, getIsExternalLink, getIconName…
-    types/                 — общие типы (TWithClassName, TWithPropsMods, TMaybe…)
-    tabs/                  — модуль: хук + утилиты + типы одного виджета вместе (useTabs, getTabId…), API в index.ts
+  box/                     — общий пакет + своё проекта, см. «Общий пакет»
+    constants/             — COMPONENT_MODS, ICON_NAMES, ARIA_LABELS, BREAKPOINTS, ELEMENT_IDS, ROUTES…
+    hooks/                 — useLayoutContent, useSiteMetadata, useTemplateHero (static queries)
+    utils/                 — getContactHref, getIconName, getGoogleFontsUrl
+    types/                 — TButtonProps, TIconName, TContentImage, TTitleProps…
   styles/                  — глобальные стили, токены, миксины, типографика, декор
   images/                  — content/ — картинки контента (через gatsby-plugin-image), decor/ — фоны для SCSS, icons/
 static/                    — файлы «как есть»: favicon
@@ -79,11 +78,29 @@ static/                    — файлы «как есть»: favicon
 
 `@components/*`, `@box/*`, `@features/*`, `@data/*`, `@images/*`, `@styles/*`.
 
-В `box` код разложен по типу (`hooks`, `utils`, `constants`, `types`). Исключение — модуль: если у UI-виджета набирается
-своя связка хук + утилиты + типы, она живёт в `box/<имя>/` с публичным API в `index.ts` (`@box/tabs`).
+В `box` код разложен по типу (`hooks`, `utils`, `constants`, `types`).
 Предметная логика (пользователи, сессия) — не в `box`, а в `features`.
 Заданы в двух местах — `tsconfig.json` (`paths`) и `gatsby-node.ts` (`ALIASES`), держите их синхронными.
 В `gatsby-config.ts` / `gatsby-node.ts` алиасы не работают — там относительные импорты (`./src/box/constants/…`).
+
+### Общий пакет
+
+Переиспользуемое между проектами вынесено в [`@pavelfedorov/react-shared`](https://github.com/pavelfedorov2000/my-react-shared)
+(зависимость по git-коммиту / тегу в `package.json`):
+
+- константы (`KEYS`, `GENERAL_MODS`, `FOCUS_OPTIONS`, `SPECIAL_CHARS`, `REG_EXP_PATTERNS`…), утилиты (`cn`, `getClassNameByMods`,
+  `focusById`, `getMediaQuery`…), типы (`TWithClassName`, `TSkippable`…), хуки (`useBooleanState`, `useMobileMenu`, `usePreloader`…);
+- модуль табов — `import { useTabs, getTabProps } from "@pavelfedorov/react-shared/tabs"`;
+- дополнения типов React (CSS-переменные в `style`, `inert`) — `src/box/types/react-shared.d.ts`;
+- SCSS-миксины — `src/styles/_mixins.scss` подключает их с брейкпоинтами дизайна;
+- пресеты ESLint, Stylelint и базовый `tsconfig`.
+
+Проект импортирует общее **через `@box/*`**: barrel'ы `@box/constants`, `@box/hooks`, `@box/utils`, `@box/types`
+реэкспортируют пакет и добавляют своё. Поэтому компоненты не знают, где лежит код, а своё можно добавить рядом
+или расширить общее спредом (`{ ...GENERAL_MODS, active: "active" }`).
+
+Пакет собран только как ESM, поэтому в `gatsby-config.ts` / `gatsby-node.ts` (их Gatsby подключает через `require()`)
+он не импортируется.
 
 ## Данные
 
@@ -139,7 +156,7 @@ pages    — home / careers / about / security / login / signUp / notFound / gui
 
 ### SCSS
 
-- Порядок внутри правила (проверяет Stylelint, `stylelint.config.mjs` + `stylelint/`):
+- Порядок внутри правила (проверяет Stylelint, пресет общего пакета):
   1. CSS-переменные, 2. SCSS-переменные,
   3. свойства по группам: content → flex/grid → позиционирование → блочная модель → типографика → оформление → анимация → разное,
   4. `@include responsive(…)` — **всегда внизу**, в том же порядке групп (переменные первыми),
@@ -158,7 +175,7 @@ pages    — home / careers / about / security / login / signUp / notFound / gui
 
 ### TypeScript / React
 
-- Порядок пропсов: `key` (проверяет ESLint, локальное правило `eslint/jsx-key-first.mjs`), `id`, `className`, затем остальное. Булевы пропсы — `is…`, булевы утилиты — `getIs…`.
+- Порядок пропсов: `key` (проверяет ESLint, правило `shared/jsx-key-first` из общего пакета), `id`, `className`, затем остальное. Булевы пропсы — `is…`, булевы утилиты — `getIs…`.
 - Константы — `UPPER_SNAKE` с camelCase-ключами: `ARIA_LABELS.burgerBtn.open`, `ICON_NAMES.arrowLeft`.
   В коде никаких строковых литералов там, где есть константа (иконки, aria-label, модификаторы, регулярки).
 - Типы — с префиксом `T` и, где можно, выводятся из источника: `Queries.*` из GraphQL, `typeof COMPONENT_MODS.button`.
@@ -167,7 +184,7 @@ pages    — home / careers / about / security / login / signUp / notFound / gui
 - Пропсы, которые один в один уходят в атрибут элемента, берутся из нативных типов:
   `Pick<ButtonHTMLAttributes<HTMLButtonElement>, "onClick">`, `Pick<AriaAttributes, "aria-label">`. Доменные колбэки (`onLogout`) — свои.
 - Без `as` поверх чужих данных: `localStorage` — через type guard (`getIsAuthUser`). Включён `noUncheckedIndexedAccess`
-  (`arr[i]` — `T | undefined`). CSS-переменные в `style` — без каста (`box/types/css.d.ts`).
+  (`arr[i]` — `T | undefined`). CSS-переменные в `style` — без каста (дополнения типов общего пакета).
 - Импорты группируются автоматически (ESLint, `eslint.config.mjs`), пустая строка между группами:
   пакеты → `@images` → компоненты (layout → ui → content → sections → `./X`) → `@box` (hooks → utils → constants → types → модули),
   `@features` → стили (сначала пакетов, потом свои `./X.scss`).
@@ -184,7 +201,7 @@ pages    — home / careers / about / security / login / signUp / notFound / gui
 - **Клавиатура.** Фокус виден только с клавиатуры (`:focus-visible`, токены `--focus-ring` / `--focus-ring-offset`).
   Первая ссылка — «Skip to content» (`SkipLink`) на `<main id="main-content" tabindex="-1">`.
   `scroll-padding-top` (`--sticky-header-offset`) не даёт фокусу и якорям уходить под липкую шапку.
-- **Табы** (`@box/tabs`, паттерн WAI-ARIA): вкладки и панель связаны id из `useId()` (`aria-controls` / `aria-labelledby`),
+- **Табы** (`@pavelfedorov/react-shared/tabs`, паттерн WAI-ARIA): вкладки и панель связаны id из `useId()` (`aria-controls` / `aria-labelledby`),
   в Tab-порядке только активная вкладка, ←→↑↓ / Home / End переключают, Tab ведёт в панель.
   `role="tabpanel"` — на обёртке, список внутри остаётся списком.
 - **Мобильное меню** (`useMobileMenu`): `aria-expanded` / `aria-controls`; пока открыто — фокус на первой ссылке, остальная страница

@@ -1,7 +1,6 @@
 import type { GatsbyImageProps, IGatsbyImageData } from "gatsby-plugin-image";
+import type { TWithClassName } from "@pavelfedorov/react-shared/types";
 import type { ImgHTMLAttributes } from "react";
-
-import type { TWithClassName } from "./common";
 
 type TImgAttributes = ImgHTMLAttributes<HTMLImageElement>;
 

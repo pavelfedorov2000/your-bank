@@ -1,17 +1,9 @@
-export { useBooleanState } from "./useBooleanState";
-export { useClickOutside } from "./useClickOutside";
-export { useCollapsibleList } from "./useCollapsibleList";
-export { useInertOutside } from "./useInertOutside";
-export { useIsScrolledPast } from "./useIsScrolledPast";
-export { useIsWindowLoaded } from "./useIsWindowLoaded";
-export { useKeyDown } from "./useKeyDown";
-export { useLatestRef } from "./useLatestRef";
+/**
+ * Public API: import { useBooleanState, useLayoutContent } from "@box/hooks";
+ * Shared hooks (@pavelfedorov/react-shared) + the project's own ones (static queries of content.json).
+ */
+export * from "@pavelfedorov/react-shared/hooks";
+
 export { useLayoutContent } from "./useLayoutContent";
-export { useMediaQuery } from "./useMediaQuery";
-export { useMobileMenu } from "./useMobileMenu";
-export { usePreloader } from "./usePreloader";
-export { useScrollActiveIntoView } from "./useScrollActiveIntoView";
-export { useScrollLock } from "./useScrollLock";
-export { useScrollToTop } from "./useScrollToTop";
 export { useSiteMetadata } from "./useSiteMetadata";
 export { useTemplateHero } from "./useTemplateHero";

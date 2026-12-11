@@ -1,6 +1,10 @@
 import type { GatsbyConfig } from "gatsby";
 
-import { REG_EXP_PATTERNS } from "./src/box/constants/reg-exp";
+/**
+ * Word separators in file names: "site-content" → ["site", "content"].
+ * Kept here, not imported from @pavelfedorov/react-shared: gatsby-config is loaded with require(), the package is ESM only.
+ */
+const WORD_SEPARATORS = /[-_\s]+/;
 
 const config: GatsbyConfig = {
   siteMetadata: {
@@ -62,7 +66,7 @@ const config: GatsbyConfig = {
       options: {
         typeName: ({ node }: { node: { name: string } }) =>
           `${node.name
-            .split(REG_EXP_PATTERNS.wordSeparators)
+            .split(WORD_SEPARATORS)
             .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
             .join("")}Json`
       }

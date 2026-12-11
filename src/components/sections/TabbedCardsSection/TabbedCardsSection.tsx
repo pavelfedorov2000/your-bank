@@ -1,11 +1,11 @@
 import React, { type FC } from "react";
+import { useTabs } from "@pavelfedorov/react-shared/tabs";
 
 import { Section } from "@components/layout";
 import { List, Tabs, Title } from "@components/ui";
 import { IconTextBlock, SectionIntro } from "@components/content";
 
 import { COMPONENT_MODS, TitleVariants } from "@box/constants";
-import { useTabs } from "@box/tabs";
 
 import "./TabbedCardsSection.scss";
 

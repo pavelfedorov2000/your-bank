@@ -1,4 +1,5 @@
 import React, { type FC, useState } from "react";
+import { useTabs } from "@pavelfedorov/react-shared/tabs";
 import type { Swiper as TSwiperInstance } from "swiper";
 import { A11y } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -11,7 +12,6 @@ import TestimonialCard from "./TestimonialCard";
 import { useMediaQuery } from "@box/hooks";
 import { ARIA_LABELS, MEDIA_QUERIES, SLIDER_BREAKPOINTS, SLIDER_SPEED } from "@box/constants";
 import type { TNullable } from "@box/types";
-import { useTabs } from "@box/tabs";
 
 import "swiper/css";
 import "./TestimonialsSection.scss";

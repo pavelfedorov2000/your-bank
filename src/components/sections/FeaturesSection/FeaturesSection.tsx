@@ -1,4 +1,5 @@
 import React, { type FC } from "react";
+import { useTabs } from "@pavelfedorov/react-shared/tabs";
 
 import { Section } from "@components/layout";
 import { List, Tabs } from "@components/ui";
@@ -6,7 +7,6 @@ import { SectionIntro } from "@components/content";
 import FeatureCard from "./FeatureCard";
 
 import { COMPONENT_MODS } from "@box/constants";
-import { useTabs } from "@box/tabs";
 
 import "./FeaturesSection.scss";
 

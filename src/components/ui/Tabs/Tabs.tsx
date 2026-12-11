@@ -1,11 +1,11 @@
 import React, { type FC, type HTMLAttributes } from "react";
+import { getTabProps } from "@pavelfedorov/react-shared/tabs";
 
 import { Button } from "@components/ui";
 
 import { useScrollActiveIntoView } from "@box/hooks";
 import { cn, getClassNameByMods } from "@box/utils";
 import type { TWithClassName, TWithPropsMods } from "@box/types";
-import { getTabProps } from "@box/tabs";
 
 import "./Tabs.scss";
 

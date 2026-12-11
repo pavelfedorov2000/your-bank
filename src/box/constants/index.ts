@@ -1,19 +1,18 @@
-export { GENERAL_MODS } from "./mods";
-export { COMPONENT_MODS } from "./component-mods";
-export { ELEMENT_IDS } from "./element-ids";
-export { ROUTES } from "./routes";
-export { CONTACT_HREF_PREFIXES, CONTACT_TYPES } from "./contacts";
-export { TitleVariants } from "./titles";
+/**
+ * Public API: import { KEYS, ICON_NAMES } from "@box/constants";
+ * Shared constants (@pavelfedorov/react-shared) + the project's own ones: the project always imports from here.
+ */
+export * from "@pavelfedorov/react-shared/constants";
+
+export { ARIA_LABELS } from "./aria-labels";
 export { BREAKPOINTS } from "./breakpoints";
-export { MEDIA_DIRECTIONS, MEDIA_QUERIES } from "./media-queries";
-export { SLIDER_BREAKPOINTS, SLIDER_SPEED } from "./slider";
+export { PRELOADER_CLASS } from "./classnames";
+export { COMPONENT_MODS } from "./component-mods";
+export { CONTACT_TYPES } from "./contacts";
+export { ELEMENT_IDS } from "./element-ids";
+export { GOOGLE_FONTS } from "./fonts";
 export { ICON_NAMES } from "./icons";
 export { LOGO_SIZE } from "./logo";
-export { REG_EXP_PATTERNS } from "./reg-exp";
-export { SPECIAL_CHARS } from "./special-chars";
-export { EXTERNAL_LINK_ATTRS } from "./link";
-export { ARIA_LABELS } from "./aria-labels";
-export { KEYS } from "./keys";
-export { FOCUS_OPTIONS, FOCUSABLE_SELECTOR } from "./focus";
-export { GOOGLE_FONTS } from "./fonts";
-export { PRELOADER_CLASS } from "./classnames";
+export { ROUTES } from "./routes";
+export { SLIDER_BREAKPOINTS, SLIDER_SPEED } from "./slider";
+export { TitleVariants } from "./titles";
